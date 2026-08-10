@@ -114,7 +114,7 @@ body {
     min-width: 100%;
     min-height: 500px;
     padding: 60px;
-    background: linear-gradient(to right, rgba(0, 0, 0, 0.75)0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.1)100%), url('media/store media/pic4.jpeg');
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.75)0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.1)100%), url('/TechStars_CITE2026/media/store media/pic4.jpeg');
     color: white;
     display: flex;
     flex-direction: column;
@@ -126,7 +126,9 @@ body {
 }
 
 .slide.alt-bg {
-    background: linear-gradient(to right, rgba(0, 0, 0, 0.75)0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.1)100%), url('media/store media/pic2.jpeg');
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.75)0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.1)100%), url('/TechStars_CITE2026/media/store media/pic2.jpeg') no-repeat;
+    background-position: center;
+    background-size: cover;
 }
 
 #browse, #browses {
