@@ -63,10 +63,11 @@ a {
   font-size: 15px;
   border: none;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: all 0.3s, opacity 0.15s ease;
 }
 
 .btn:hover {
+  padding-right: 27px;
   transform: translateY(-2px);
   opacity: 0.95;
 }
@@ -97,6 +98,14 @@ a {
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn i.pointer {
+  transition: all .3s;
+}
+
+.btn:hover i.pointer {
+  transform: translateX(6px);
 }
 
 /* --- Small pill-shaped badge (used in hero, partners, CTA) --- */
