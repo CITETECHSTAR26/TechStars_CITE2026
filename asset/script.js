@@ -44,44 +44,6 @@ function initPageNavigation() {
   window.goToPage = showPage;
 }
 
-/* SECTION 2: LOGOUT CONFIRMATION POP-UP */
-function initLogoutModal() {
-  const logoutModal = document.getElementById("logoutModal");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const cancelLogout = document.getElementById("cancelLogout");
-  const confirmLogout = document.getElementById("confirmLogout");
-
-  logoutBtn.addEventListener("click", () => logoutModal.classList.add("show"));
-  cancelLogout.addEventListener("click", () =>
-    logoutModal.classList.remove("show"),
-  );
-  confirmLogout.addEventListener("click", () => {
-    logoutModal.classList.remove("show");
-    window.goToPage("dashboard");
-  });
-}
-
-/* DARK MODE  */
-const DARK_MODE_KEY = "cite-dark-mode";
-
-function applyDarkMode(isOn) {
-  document.body.classList.toggle("dark-mode", isOn);
-  const toggle = document.getElementById("darkModeToggle");
-  if (toggle) toggle.checked = isOn;
-}
-
-function initDarkMode() {
-  const saved = localStorage.getItem(DARK_MODE_KEY);
-  applyDarkMode(saved === "on");
-
-  const darkModeToggle = document.getElementById("darkModeToggle");
-  darkModeToggle.addEventListener("change", () => {
-    const isOn = darkModeToggle.checked;
-    applyDarkMode(isOn);
-    localStorage.setItem(DARK_MODE_KEY, isOn ? "on" : "off");
-  });
-}
-
 /* NOTIFICATIONS & MESSAGES POP-OVERS */
 function initPopover(buttonId, popoverId) {
   const button = document.getElementById(buttonId);
@@ -129,6 +91,7 @@ function initAllPopovers() {
   initPopover("msgBtn", "msgPopover");
   initPopover("filterBtn", "filterPopover");
   initPopover("termBtn", "termPopover");
+  initPopover("gpaBtn", "gpaPopover");
 
   // Clicking anywhere else on the page closes whatever pop-over is open
   document.addEventListener("click", closeAllPopovers);
@@ -237,7 +200,6 @@ function initCalendar() {
 /* SECTION 6: SEARCH BAR */
 const SEARCH_INDEX = [
   { label: "Dashboard", tag: "Page", page: "dashboard", icon: "fa-house" },
-  { label: "Student Profile", tag: "Page", page: "profile", icon: "fa-user" },
   {
     label: "Courses Offered",
     tag: "Page",
@@ -269,7 +231,6 @@ const SEARCH_INDEX = [
     page: "announcements",
     icon: "fa-bullhorn",
   },
-  { label: "Settings", tag: "Page", page: "settings", icon: "fa-gear" },
 
   { label: "Web Development", tag: "Course", page: "courses", icon: "fa-code" },
   { label: "UI/UX Design", tag: "Course", page: "courses", icon: "fa-palette" },
@@ -413,48 +374,6 @@ function initSearch() {
   });
 }
 
-/* SECTION 7: EDIT PROFILE POP-UP */
-function initEditProfile() {
-  const editBtn = document.getElementById("editProfileBtn");
-  const modal = document.getElementById("editProfileModal");
-  const input = document.getElementById("editProfileInput");
-  const cancelBtn = document.getElementById("cancelEditProfile");
-  const saveBtn = document.getElementById("saveEditProfile");
-
-  const topbarName = document.getElementById("topbarProfileName");
-  const cardName = document.getElementById("profileCardName");
-  const fullNameValue = document.getElementById("profileFullName");
-  const settingsFullName = document.getElementById("settingsFullName");
-
-  editBtn.addEventListener("click", () => {
-    // Pre-fill the input with the full name currently shown in Settings
-    input.value = settingsFullName.value;
-    modal.classList.add("show");
-    input.focus();
-  });
-
-  cancelBtn.addEventListener("click", () => modal.classList.remove("show"));
-
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.remove("show");
-  });
-
-  saveBtn.addEventListener("click", () => {
-    const fullName = input.value.trim();
-    if (fullName === "") return; // ignore empty submissions
-
-    // The top bar and profile card show a short version (first + last name)
-    const shortName = fullName.split(" ").slice(0, 2).join(" ");
-
-    topbarName.textContent = shortName;
-    cardName.textContent = shortName;
-    fullNameValue.textContent = fullName;
-    settingsFullName.value = fullName;
-
-    modal.classList.remove("show");
-  });
-}
-
 /* COURSES "FILTER" POP-OVER */
 function initCourseFilter() {
   const grid = document.getElementById("courseGrid");
@@ -505,12 +424,53 @@ function initTermSwitcher() {
     .querySelectorAll("#termPopover .popover-menu-item")
     .forEach((button) => {
       button.addEventListener("click", () => {
-        const term = button.dataset.term;
+        const term = button.textContent;
         label.textContent = term;
         eyebrow.textContent = `${term} · 2025/2026`;
         closeAllPopovers();
       });
     });
+
+}
+
+function attendance(a) {
+  const courseGrid = document.querySelectorAll(".course-attendance");
+  const selectedCourseGrid = document.querySelector(`.${a}`);
+
+  courseGrid.forEach((i) => {
+    i.classList.remove("active");
+    selectedCourseGrid.classList.add("active");
+  });
+}
+
+/* GPA "SCORES" POP-OVER */
+function initScoreSwitcher() {
+  const label = document.getElementById("gpaBtnLabel");
+  const eyebrow = document.getElementById("gpaEyebrow");
+
+  document
+    .querySelectorAll("#gpaPopover .popover-menu-item")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const term = button.textContent;
+        label.textContent = term;
+        eyebrow.textContent = `${term} · 2025/2026`;
+        closeAllPopovers();
+      });
+    });
+
+}
+
+function gpaScores(a) {
+  const gpaGrid = document.querySelectorAll(".gpaGrid");
+  const selectedScore = document.querySelector(`.gpaGrid.${a}`);
+
+  gpaGrid.forEach((i) => {
+    i.classList.remove("active");
+    selectedScore.classList.add("active");
+  });
+
+  console.log(selectedScore);
 }
 
 /* ANNOUNCEMENTS "MARK ALL READ" */
@@ -539,8 +499,6 @@ const STUDENTS_DATA = [
     course: "Data Science & Web Dev",
     image: "media/images/student3.jpeg",
     desc: "Chioma combines statistical rigor with creative problem-solving. Her recent capstone project on predictive healthcare analytics won the faculty innovation award. She mentors first-year students in Python and data visualization techniques.",
-    gpa: "3.9",
-    attendance: "96%",
   },
   {
     name: "Ogunbiyi Iruwo",
@@ -548,8 +506,6 @@ const STUDENTS_DATA = [
     course: "Graphic Design & Web Dev",
     image: "media/images/student2.jpeg",
     desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
-    gpa: "3.6",
-    attendance: "91%",
   },
   {
     name: "Amara Nwosu",
@@ -557,18 +513,42 @@ const STUDENTS_DATA = [
     course: "Web Dev & MicroSoft",
     image: "media/images/student1.png",
     desc: "A dedicated full-stack developer in training with a passion for artificial intelligence and human-computer interaction. Amara leads the university coding club and has contributed to three open-source projects this semester.",
-    gpa: "3.8",
-    attendance: "94%",
   },
   {
     name: "Amara Nwo3u",
     id: "STU-20481",
     course: "Web Dev & MicroSoft",
-    image: "media/images/student2.jpeg",
+    image: "media/images/student4.png",
     desc: "A dedicated full-stack developer in training with a passion for artificial intelligence and human-computer interaction. Amara leads the university coding club and has contributed to three open-source projects this semester.",
-    gpa: "3.8",
-    attendance: "94%",
   },
+  {
+    name: "Ogunbiyi Iruwo",
+    id: "STU-20492",
+    course: "Graphic Design & Web Dev",
+    image: "media/images/student5.png",
+    desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
+  },
+  {
+    name: "Ogunbiyi Iruwo",
+    id: "STU-20492",
+    course: "Graphic Design & Web Dev",
+    image: "media/images/student6.png",
+    desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
+  },
+  {
+    name: "Ogunbiyi Iruwo",
+    id: "STU-20492",
+    course: "Graphic Design & Web Dev",
+    image: "media/images/student7.png",
+    desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
+  },
+  {
+    name: "Ogunbiyi Iruwo",
+    id: "STU-20492",
+    course: "Graphic Design & Web Dev",
+    image: "media/images/student8.png",
+    desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
+  }
 ];
 
 function renderStudentProfiles() {
@@ -580,8 +560,8 @@ function renderStudentProfiles() {
     // Odd index (1, 3...) → image on the right
     const isLeft = index % 2 === 0;
     const directionClass = isLeft
-      ? "student-card--left"
-      : "student-card--right";
+      ? "student-card--left fade-in"
+      : "student-card--right fade-in delay1";
 
     // Match your original DOM order: left cards put name first, right cards put ID first
     const metaHtml = isLeft
@@ -599,10 +579,6 @@ function renderStudentProfiles() {
           </div>
           <p class="student-course">${student.course}</p>
           <p class="student-desc">${student.desc}</p>
-          <div class="student-stats">
-            <div><strong>${student.gpa}</strong><span>GPA</span></div>
-            <div><strong>${student.attendance}</strong><span>Attendance</span></div>
-          </div>
         </div>
       </div>
     `;
@@ -621,7 +597,8 @@ const INSTRUCTORS_DATA = [
     name: "Instructor Precious",
     role: "Senior Lecturer",
     course: "Web Development",
-    image: "media/images/student1.png",
+    image:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400",
     experience: "12 yrs",
     students: "200+",
     rating: "4.9",
@@ -631,7 +608,8 @@ const INSTRUCTORS_DATA = [
     name: "Sir. Jonathan",
     role: "Professor",
     course: "Data Analytics & Communication",
-    image: "media/images/student1.png",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400",
     experience: "15 yrs",
     students: "350+",
     rating: "4.8",
@@ -641,7 +619,8 @@ const INSTRUCTORS_DATA = [
     name: "Instructor Excel",
     role: "Lead Designer",
     course: "UI/UX Design",
-    image: "media/images/student1.png",
+    image:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
     experience: "8 yrs",
     students: "180+",
     rating: "4.9",
@@ -651,7 +630,8 @@ const INSTRUCTORS_DATA = [
     name: "Mr. Gameliel",
     role: "Research Fellow",
     course: "Robotics",
-    image: "media/images/student1.png",
+    image:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400",
     experience: "10 yrs",
     students: "120+",
     rating: "4.7",
@@ -661,7 +641,8 @@ const INSTRUCTORS_DATA = [
     name: "Mr. Yusuf",
     role: "Assistant Professor",
     course: "Embedded AI",
-    image: "media/images/student1.png",
+    image:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400",
     experience: "7 yrs",
     students: "95+",
     rating: "4.8",
@@ -671,7 +652,8 @@ const INSTRUCTORS_DATA = [
     name: "Dr. Nkechi Obi",
     role: "Department Head",
     course: "Computer Networking",
-    image: "media/images/student1.png",
+    image:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400",
     experience: "18 yrs",
     students: "500+",
     rating: "5.0",
@@ -691,7 +673,7 @@ function renderInstructors() {
       .join("");
 
     return `
-      <div class="instructor-card fade-in" data-index="${index}">
+      <div class="instructor-card fade-in delay1" data-index="${index}">
         <div class="instructor-visual">
           <img src="${instructor.image}" alt="${instructor.name}">
         </div>
@@ -828,51 +810,42 @@ document.addEventListener("DOMContentLoaded", () => {
   initInstructorSlider();
 
   initPageNavigation();
-  initLogoutModal();
-  initDarkMode();
   initAllPopovers();
   initCalendar();
   initSearch();
-  initEditProfile();
   initCourseFilter();
   initTermSwitcher();
+  initScoreSwitcher();
   initAnnouncements();
 });
 
 /* STUDENT LIST EXPORT */
-const exportBtn = document.querySelector("#page-students .btn-outline");
+const exportBtn = document.querySelector("#download");
 
 if (exportBtn) {
   exportBtn.addEventListener("click", () => {
     // 1. Collect all student cards
-    const studentCards = document.querySelectorAll(".student-profile-card");
+    const studentCards = document.querySelectorAll(".gpaGrid.active tbody tr");
+
+    const course = document.querySelector(".gpaGrid.active .card-head h3");
+
+    console.log(studentCards)
     const students = [];
 
     studentCards.forEach((card) => {
       // Extract data safely
-      const nameEl = card.querySelector(".student-meta h2");
-      const idEl = card.querySelector(".student-id");
-      const courseEl = card.querySelector(".student-course");
-      const descEl = card.querySelector(".student-desc");
-      const imgEl = card.querySelector(".student-visual img");
-
-      // Extract stats
-      const statDivs = card.querySelectorAll(".student-stats > div");
-      const stats = [];
-      statDivs.forEach((stat) => {
-        const value = stat.querySelector("strong")?.textContent.trim() || "";
-        const label = stat.querySelector("span")?.textContent.trim() || "";
-        if (value && label) stats.push({ value, label });
-      });
+      const nameEl = card.querySelector("tr .student-name");
+      const idEl = card.querySelector("tr .student-id");
+      const caEl = card.querySelector("tr .student-ca");
+      const examEl = card.querySelector("tr .student-exam");
+      const gradeEl = card.querySelector("tr .student-grade");
 
       students.push({
         name: nameEl?.textContent.trim() || "Unknown",
-        id: idEl?.textContent.replace("ID:", "").trim() || "N/A",
-        course: courseEl?.textContent.trim() || "",
-        description: descEl?.textContent.trim() || "",
-        image: imgEl?.getAttribute("src") || "",
-        imageAlt: imgEl?.getAttribute("alt") || "",
-        stats: stats,
+        id: idEl?.textContent.trim() || "N/A",
+        ca: caEl?.textContent.trim() || "",
+        exam: examEl?.textContent.trim() || "",
+        grade: gradeEl?.textContent.trim() || "",
       });
     });
 
@@ -885,20 +858,15 @@ if (exportBtn) {
 
     let statsRows = "";
     students.forEach((s, index) => {
-      const statsHtml = s.stats
-        .map(
-          (st) =>
-            `<span class="stat-box"><strong>${st.value}</strong> ${st.label}</span>`,
-        )
-        .join("");
 
       statsRows += `
         <tr>
           <td class="num">${index + 1}</td>
           <td class="name">${s.name}</td>
           <td class="id">${s.id}</td>
-          <td class="course">${s.course}</td>
-          <td class="stats">${statsHtml}</td>
+          <td class="ca">${s.ca}</td>
+          <td class="exam">${s.exam}</td>
+          <td class="grade">${s.grade}</td>
         </tr>
       `;
     });
@@ -911,7 +879,7 @@ if (exportBtn) {
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Inter', sans-serif;
       background: #fff;
       color: #222;
       line-height: 1.5;
@@ -921,10 +889,17 @@ if (exportBtn) {
       text-align: center;
       margin-bottom: 30px;
       padding-bottom: 20px;
-      border-bottom: 3px solid #2c3e50;
+      border-bottom: 2px solid #989999;
     }
-    .header h1 { font-size: 28px; color: #2c3e50; margin-bottom: 6px; }
-    .header p { color: #666; font-size: 14px; }
+    .header h1 {
+      font-size: 27px;
+      font-weight: bold;
+      color: #2c3e50; margin-bottom: 6px; }
+    .header p {
+      color: #797676;
+      font-size: 14px;
+      font-weight: 600;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -984,7 +959,7 @@ if (exportBtn) {
 </head>
 <body>
   <div class="header">
-    <h1>Student Directory Report</h1>
+    <h1>${course.textContent} Report</h1>
     <p>Generated on ${printDate} &bull; ${students.length} student(s)</p>
   </div>
 
@@ -993,9 +968,10 @@ if (exportBtn) {
       <tr>
         <th>#</th>
         <th>Name</th>
-        <th>Student ID</th>
-        <th>Course</th>
-        <th>Statistics</th>
+        <th>ID</th>
+        <th>CA</th>
+        <th>Exam</th>
+        <th>Grade</th>
       </tr>
     </thead>
     <tbody>

@@ -20,15 +20,76 @@
         <a href="#" class="active">about us</a>
       </nav>
       <div class="header-icons">
-        <div class="notifications">
+        <div class="notifications" id="notifBtn" aria-label="Notifications">
           <i class="fa-regular fa-bell header-icon notification"></i>
         </div>
-        <div class="mails">
+        <div class="mails" id="msgBtn" aria-label="Message">
           <i class="fa-regular fa-envelope header-icon notification"></i>
         </div>
       </div>
     </div>
   </header>
+
+  <div class="popover-wrap">
+    <div class="popover" id="notifPopover">
+      <div class="popover-head">
+        <h4>Notifications</h4>
+        <span class="popover-count">3 new</span>
+      </div>
+      <div class="popover-list">
+        <div class="popover-item">
+          <div class="popover-icon" style="background:#dbeafe;color:var(--primary)"><i class="fa-solid fa-clipboard-check"></i></div>
+          <div>
+            <p class="popover-title">Chemistry lab report due Thursday</p>
+            <p class="popover-sub">2 hours ago</p>
+          </div>
+        </div>
+        <div class="popover-item">
+          <div class="popover-icon" style="background:#fef9c3;color:#a16207"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <p class="popover-title">You were marked late on Jul 30</p>
+            <p class="popover-sub">1 day ago</p>
+          </div>
+        </div>
+        <div class="popover-item">
+          <div class="popover-icon" style="background:#dcfce7;color:var(--success)"><i class="fa-solid fa-chart-line"></i></div>
+          <div>
+            <p class="popover-title">New grade posted for Computer Networking</p>
+            <p class="popover-sub">2 days ago</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="popover" id="msgPopover">
+      <div class="popover-head">
+        <h4>Messages</h4>
+        <span class="popover-count">2 new</span>
+      </div>
+      <div class="popover-list">
+        <div class="popover-item">
+          <div class="popover-icon" style="background:#dbeafe;color:var(--primary)"><i class="fa-solid fa-user"></i></div>
+          <div>
+            <p class="popover-title">Instructor Precious: "Please resubmit part 2"</p>
+            <p class="popover-sub">Web Development · 30 mins ago</p>
+          </div>
+        </div>
+        <div class="popover-item">
+          <div class="popover-icon" style="background:#f3e8ff;color:#a855f7"><i class="fa-solid fa-people-group"></i></div>
+          <div>
+            <p class="popover-title">Data Science Study Group: "Meeting moved to 5pm"</p>
+            <p class="popover-sub">Study group · 3 hours ago</p>
+          </div>
+        </div>
+        <div class="popover-item">
+          <div class="popover-icon" style="background:#dcfce7;color:var(--success)"><i class="fa-solid fa-building-columns"></i></div>
+          <div>
+            <p class="popover-title">School Portal: "Fees receipt available"</p>
+            <p class="popover-sub">Yesterday</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== HERO (PRESERVED EXACTLY) ==================== -->
   <section class="hero">
@@ -461,8 +522,8 @@
     <button class="lightbox-next"><i class="fa-solid fa-chevron-right"></i></button>
   </div>
 
-  <script src="https://kit.fontawesome.com/13f42163ac.js" crossorigin="anonymous"></script>
   <script src="asset/aboutUs.js"></script>
+  <script src="https://kit.fontawesome.com/13f42163ac.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </body>
 </html>

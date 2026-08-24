@@ -30,6 +30,62 @@ document.querySelectorAll(".stat-card").forEach((el) => observer.observe(el));
 
 // fading end
 
+
+/* NOTIFICATIONS & MESSAGES POP-OVERS */
+function initPopover(buttonId, popoverId) {
+  const button = document.getElementById(buttonId);
+  const popover = document.getElementById(popoverId);
+  if (!button || !popover) return;
+
+  button.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willShow = !popover.classList.contains("show");
+    closeAllPopovers();
+    if (willShow) {
+      popover.classList.add("show");
+      getPopoverBackdrop().classList.add("show");
+    }
+  });
+
+  // Clicking inside the pop-over itself should not close it
+  popover.addEventListener("click", (e) => e.stopPropagation());
+}
+
+// One shared, semi-transparent backdrop element used by every pop-over.
+// It is created once and re-used so we don't litter the page with copies.
+function getPopoverBackdrop() {
+  let backdrop = document.getElementById("popoverBackdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "popoverBackdrop";
+    backdrop.className = "popover-backdrop";
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener("click", closeAllPopovers);
+  }
+  return backdrop;
+}
+
+function closeAllPopovers() {
+  document
+    .querySelectorAll(".popover.show")
+    .forEach((p) => p.classList.remove("show"));
+  const backdrop = document.getElementById("popoverBackdrop");
+  if (backdrop) backdrop.classList.remove("show");
+}
+
+function initAllPopovers() {
+  initPopover("notifBtn", "notifPopover");
+  initPopover("msgBtn", "msgPopover");
+
+  // Clicking anywhere else on the page closes whatever pop-over is open
+  document.addEventListener("click", closeAllPopovers);
+}
+
+initAllPopovers();
+
+
+
+
 /* ===== STAT COUNTER ANIMATION ===== */
 function animateCounter(element) {
   // Get the final text, e.g. "850+", "1,200+", "94%", "5 Tracks"
@@ -426,15 +482,3 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   });
 });
-
-const hi = [1, 2, 4];
-
-for (let i = hi.length; i < hi.length; i++) {
-  const element = hi[i];
-  console.log(element)
-}
-
-for (let index = 0; index < array.length; index++) {
-  const element = array[index];
-  
-}
