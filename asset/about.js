@@ -35,6 +35,7 @@ document.querySelectorAll(".stat-card").forEach((el) => observer.observe(el));
 function initPopover(buttonId, popoverId) {
   const button = document.getElementById(buttonId);
   const popover = document.getElementById(popoverId);
+  const fixedbg = document.querySelector(".popover-wrap");
   if (!button || !popover) return;
 
   button.addEventListener("click", (e) => {
@@ -44,6 +45,7 @@ function initPopover(buttonId, popoverId) {
     if (willShow) {
       popover.classList.add("show");
       getPopoverBackdrop().classList.add("show");
+      fixedbg.classList.add("show");
     }
   });
 
@@ -70,7 +72,11 @@ function closeAllPopovers() {
     .querySelectorAll(".popover.show")
     .forEach((p) => p.classList.remove("show"));
   const backdrop = document.getElementById("popoverBackdrop");
-  if (backdrop) backdrop.classList.remove("show");
+  const fixedbg = document.querySelector(".popover-wrap");
+  if (backdrop) {
+    backdrop.classList.remove("show");
+    fixedbg.classList.remove("show");
+  };
 }
 
 function initAllPopovers() {

@@ -46,10 +46,19 @@ body{
   transition-delay: .6s;
 }
 .delay2 {
-  transition-delay: 1.2s;
+  transition-delay: .9s;
 }
 .delay3 {
+  transition-delay: 1.2s;
+}
+.delay4 {
+  transition-delay: 1.5s;
+}
+.delay5 {
   transition-delay: 1.8s;
+}
+.delay6 {
+  transition-delay: 2.1s;
 }
 
 .fade-in.active {
@@ -59,6 +68,11 @@ body{
 
 /* NEW COMPONENT: POP-OVERS (Notifications / Messages / Filter / Term) */
 .popover-wrap {
+  position: relative;
+  z-index: -140;
+}
+
+.popover-wrap.show {
   inset: 0;
   position: fixed;
   z-index: 140;
@@ -66,7 +80,7 @@ body{
 
 .popover {
   position: absolute;
-  top: 80px;
+  top: 90px;
   right: 40px;
   width: 320px;
   background: var(--surface);
@@ -78,14 +92,12 @@ body{
   /* hidden by default, shown by toggling the .show class in script.js */
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-6px);
   transition: all linear 0.15s ease;
 }
 
 .popover.show {
   opacity: 1;
   visibility: visible;
-  transform: translateY(100px);
 }
 
 .popover-head {
@@ -931,7 +943,6 @@ footer p{
   border-radius: var(--radius-lg);
   padding: 36px 28px;
   text-align: center;
-  transition: all 0.35s ease;
   border: 1px solid transparent;
   position: relative;
   overflow: hidden;
