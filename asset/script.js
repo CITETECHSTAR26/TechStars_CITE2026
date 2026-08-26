@@ -1,6 +1,6 @@
 // fading start
 const observerOptions = {
-  threshold: 0.1, // 10% of the element must be visible before it fades in
+  threshold: 0.08, // 10% of the element must be visible before it fades in
 };
 
 const observer = new IntersectionObserver((entries) => {
@@ -594,40 +594,39 @@ function renderStudentProfiles() {
 
 const INSTRUCTORS_DATA = [
   {
-    name: "Instructor Precious",
-    role: "Senior Lecturer",
+    name: "Akporuru .C",
+    role: "Senior Instructure",
     course: "Web Development",
-    image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400",
-    experience: "12 yrs",
+    image: "media/images/webdev-instructor1.png",
+    experience: "5 yrs",
     students: "200+",
-    rating: "4.9",
+    rating: "4",
     tags: ["React", "Node.js", "Cloud"],
   },
   {
-    name: "Sir. Jonathan",
-    role: "Professor",
+    name: "Miss. Doberechi",
+    role: "Instructor",
     course: "Data Analytics & Communication",
     image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400",
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
     experience: "15 yrs",
     students: "350+",
     rating: "4.8",
     tags: ["5G", "Python", "ML"],
   },
   {
-    name: "Instructor Excel",
+    name: "Precious Excel",
     role: "Lead Designer",
     course: "UI/UX Design",
     image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400",
     experience: "8 yrs",
     students: "180+",
     rating: "4.9",
     tags: ["Figma", "Design Systems", "UX"],
   },
   {
-    name: "Mr. Gameliel",
+    name: "Miss Daniella",
     role: "Research Fellow",
     course: "Robotics",
     image:
@@ -702,6 +701,634 @@ function renderInstructors() {
     (_, i) =>
       `<button class="slider-dot ${i === 0 ? "active" : ""}" data-slide="${i}" aria-label="Go to slide ${i + 1}"></button>`,
   ).join("");
+
+  // Re-observe newly injected .fade-in elements
+  document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
+}
+
+/* ========================================
+   score table
+   ======================================== */
+
+const student_scores = [
+  {
+    name: "Apapa David Sukarierri B",
+    id: "WD-001",
+    ca: "10",
+    practical: "16",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Barisitan Martins J. Nwiko",
+    id: "WD-002",
+    ca: "15",
+    practical: "18",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Chukwuokeah God'answer",
+    id: "WD-003",
+    ca: "5",
+    practical: "10",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Chukwuokeah God'slight",
+    id: "WD-004",
+    ca: "11",
+    practical: "10",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Ezekwe Ugohukwu Praise",
+    id: "WD-005",
+    ca: "14",
+    practical: "18",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Ibekwe Danie Chulawuebuka",
+    id: "WD-006",
+    ca: "9",
+    practical: "11",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Ire Chiemerie Joshua",
+    id: "WD-007",
+    ca: "7",
+    practical: "19",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Ire Daniel Chimdindu",
+    id: "WD-008",
+    ca: "12",
+    practical: "Not Around",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Ire Gideon Chimnedum",
+    id: "WD-009",
+    ca: "9",
+    practical: "6",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Kaite Legend Eyovwerhuvwu",
+    id: "WD-010",
+    ca: "15",
+    practical: "14",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Kiimyor Lah-Martins Nwiko",
+    id: "WD-011",
+    ca: "17",
+    practical: "18",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "King-James Sophia Zina",
+    id: "WD-012",
+    ca: "Not Around",
+    practical: "Not Around",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Leela Treasure",
+    id: "WD-013",
+    ca: "19",
+    practical: "Not Around",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Njoku Donald",
+    id: "WD-014",
+    ca: "11",
+    practical: "Not Around",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Nmecha Precious Sobulacho",
+    id: "WD-015",
+    ca: "9",
+    practical: "12",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Nnurum Victory",
+    id: "WD-016",
+    ca: "15",
+    practical: "20",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Nserka Zenith Barigbon",
+    id: "WD-017",
+    ca: "15",
+    practical: "10",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Nwachukwu Eucharia",
+    id: "WD-018",
+    ca: "16",
+    practical: "16",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Obed Ojukwu Entaogel",
+    id: "WD-019",
+    ca: "17",
+    practical: "10",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Odoemelam Chinonso Favour",
+    id: "WD-020",
+    ca: "16",
+    practical: "14",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Ogbonna Chibuike Emmanuel",
+    id: "WD-021",
+    ca: "10",
+    practical: "16",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Ogunbiyi Irawo",
+    id: "WD-022",
+    ca: "15",
+    practical: "15",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Okoebor Davinia Efua",
+    id: "WD-023",
+    ca: "7",
+    practical: "21",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Onoja Nelson Osonimi",
+    id: "WD-024",
+    ca: "Not Around",
+    practical: "7",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Onwuneme Chioma",
+    id: "WD-025",
+    ca: "20",
+    practical: "15",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Owhonda Manuchim Bestman",
+    id: "WD-026",
+    ca: "12",
+    practical: "25",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Poroma Barinuaka",
+    id: "WD-027",
+    ca: "15",
+    practical: "23",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Princewill - Walt Chisom Destiny",
+    id: "WD-028",
+    ca: "13",
+    practical: "24",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Sunday Emmanuel Obinna",
+    id: "WD-029",
+    ca: "17",
+    practical: "10",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Ugwoha Derrick",
+    id: "WD-030",
+    ca: "19",
+    practical: "17",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Ugwuanyi Chidera",
+    id: "WD-031",
+    ca: "20",
+    practical: "26",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Wizor Gabriel",
+    id: "WD-032",
+    ca: "12",
+    practical: "-",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Zina Sira-Martins Nwiko",
+    id: "WD-033",
+    ca: "17",
+    practical: "16",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Oladipo John Iseoluwa",
+    id: "WD-034",
+    ca: "16",
+    practical: "10",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Divine Francis Umomia",
+    id: "WD-035",
+    ca: "11",
+    practical: "Not Around",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Philip David Kumbut",
+    id: "WD-036",
+    ca: "7",
+    practical: "Not Around",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Emenike Daniel Manuchimzi",
+    id: "WD-037",
+    ca: "17",
+    practical: "30",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Wizor Breakthrough",
+    id: "WD-038",
+    ca: "Not Around",
+    practical: "6",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Divine Sarima",
+    id: "WD-039",
+    ca: "Not Around",
+    practical: "10",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Divine Prince",
+    id: "WD-040",
+    ca: "Not Around",
+    practical: "12",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Oliver Destiny",
+    id: "WD-041",
+    ca: "Not Around",
+    practical: "6",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Okengwu Ainsley",
+    id: "WD-101",
+    ca: "18",
+    practical: "30",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Stephen Musa Christabel",
+    id: "WD-102",
+    ca: "Not Around",
+    practical: "27",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Omitola Boluwatife Precious",
+    id: "WD-103",
+    ca: "15",
+    practical: "16",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Iyalla Ibiapu",
+    id: "WD-104",
+    ca: "15",
+    practical: "15",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Millennial Oriagbo Francakeni",
+    id: "WD-105",
+    ca: "9",
+    practical: "-",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Wokocha Joshua",
+    id: "WD-106",
+    ca: "10",
+    practical: "-",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Fulalo Bariaem Bright",
+    id: "WD-107",
+    ca: "17",
+    practical: "20",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Nwachukwu Success",
+    id: "WD-108",
+    ca: "14",
+    practical: "14",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Nwachukwu Amblessed",
+    id: "WD-109",
+    ca: "14",
+    practical: "-",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Esiri Gerard Ohenebrume",
+    id: "WD-110",
+    ca: "12",
+    practical: "15",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Simeon – Nenbee Tombari",
+    id: "WD-111",
+    ca: "14",
+    practical: "9",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Aderonomu Emmanuel",
+    id: "WD-112",
+    ca: "12",
+    practical: "-",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Promise MaXwell Badubochi",
+    id: "WD-113",
+    ca: "11",
+    practical: "9",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Okeke Chioma T.A",
+    id: "WD-114",
+    ca: "Not Around",
+    practical: "11",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Sophia Chiamaka Okeke",
+    id: "WD-115",
+    ca: "5",
+    practical: "13",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Henry Dominion Elis",
+    id: "WD-116",
+    ca: "14",
+    practical: "22",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Chimezie Somtochukwu Dominion",
+    id: "WD-117",
+    ca: "7",
+    practical: "16",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Okpara King Esemnuchi",
+    id: "WD-118",
+    ca: "12",
+    practical: "14",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Lawson Fortune Barahuma",
+    id: "WD-119",
+    ca: "9",
+    practical: "-",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Simeon – Nenbee Ledidum",
+    id: "WD-120",
+    ca: "9",
+    practical: "9",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Robinson Noble Monday",
+    id: "WD-121",
+    ca: "14",
+    practical: "10",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Otitieme David",
+    id: "WD-122",
+    ca: "19",
+    practical: "19",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Linus Bright",
+    id: "WD-123",
+    ca: "8",
+    practical: "10",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Bakidoo Believe Burabari",
+    id: "WD-124",
+    ca: "3",
+    practical: "9",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Chimezie Miracle",
+    id: "WD-125",
+    ca: "19",
+    practical: "19",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Oyintan Hephzibah",
+    id: "WD-126",
+    ca: "12",
+    practical: "18",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Marvis Daniel",
+    id: "WD-127",
+    ca: "Not Around",
+    practical: "9",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Ismaila Sumarah",
+    id: "WD-128",
+    ca: "15",
+    practical: "16",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Bryan Stephen Musa",
+    id: "WD-129",
+    ca: "9",
+    practical: "15",
+    exam: "-",
+    grade: "-",
+  },
+  {
+    name: "Aderonomu Emmanuel",
+    id: "WD-130",
+    ca: "12",
+    practical: "15",
+    exam: "-",
+    grade: "-",
+  },
+];
+
+function renderScore() {
+  const container = document.getElementById("student_scores");
+  if (!container) return;
+
+  // Helper to parse numerical scores safely ("-" or "Not Around" return 0)
+  const parseScore = (val) => {
+    const num = parseFloat(val);
+    return isNaN(num) ? 0 : num;
+  };
+
+  // Helper to assign academic grade based on total score percentage
+  const calculateGrade = (total) => {
+    if (total >= 70) return "A";
+    if (total >= 60) return "B";
+    if (total >= 50) return "C";
+    if (total >= 45) return "D";
+    if (total >= 40) return "E";
+    return "F";
+  };
+
+  container.innerHTML = student_scores
+    .map((person, index) => {
+      const caScore = parseScore(person.ca);
+      const practicalScore = parseScore(person.practical);
+      const examScore = parseScore(person.exam);
+
+      // Sum total points
+      const totalScore = caScore + practicalScore + examScore;
+
+      // Assign calculated grade
+      const grade = calculateGrade(totalScore);
+
+      // Dynamically select badge color based on performance
+      const badgeClass = grade === "F" ? "badge-danger" : "badge-success";
+
+      return `
+      <tr data-index="${index}">
+        <td class="student-no">${index + 1}</td>
+        <td class="student-name">${person.name}</td>
+        <td class="student-id">${person.id}</td>
+        <td class="student-ca">${person.ca == "-" || person.ca == "Not Around" ? (person.ca = 0) : person.ca}</td>
+        <td class="student-practical">${person.practical == "-" || person.practical == "Not Around" ? (person.practical = 0) : person.practical}</td>
+        <td class="student-exam">${person.exam == "-" || person.exam == "Not Around" ? (person.exam = 0) : person.exam}</td>
+        <td><span class="badge student-grade ${badgeClass}">${grade}</span></td>
+      </tr>
+    `;
+    })
+    .join("");
 
   // Re-observe newly injected .fade-in elements
   document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
@@ -807,6 +1434,7 @@ function initInstructorSlider() {
 document.addEventListener("DOMContentLoaded", () => {
   renderStudentProfiles();
   renderInstructors();
+  renderScore();
   initInstructorSlider();
 
   initPageNavigation();
@@ -837,6 +1465,7 @@ if (exportBtn) {
       const nameEl = card.querySelector("tr .student-name");
       const idEl = card.querySelector("tr .student-id");
       const caEl = card.querySelector("tr .student-ca");
+      const practicalEl = card.querySelector("tr .student-practical");
       const examEl = card.querySelector("tr .student-exam");
       const gradeEl = card.querySelector("tr .student-grade");
 
@@ -844,6 +1473,7 @@ if (exportBtn) {
         name: nameEl?.textContent.trim() || "Unknown",
         id: idEl?.textContent.trim() || "N/A",
         ca: caEl?.textContent.trim() || "",
+        practical: practicalEl?.textContent.trim() || "",
         exam: examEl?.textContent.trim() || "",
         grade: gradeEl?.textContent.trim() || "",
       });
@@ -865,6 +1495,7 @@ if (exportBtn) {
           <td class="name">${s.name}</td>
           <td class="id">${s.id}</td>
           <td class="ca">${s.ca}</td>
+          <td class="practical">${s.practical}</td>
           <td class="exam">${s.exam}</td>
           <td class="grade">${s.grade}</td>
         </tr>
@@ -970,6 +1601,7 @@ if (exportBtn) {
         <th>Name</th>
         <th>ID</th>
         <th>CA</th>
+        <th>Practical</th>
         <th>Exam</th>
         <th>Grade</th>
       </tr>
