@@ -494,21 +494,21 @@ function initAnnouncements() {
 
 const STUDENTS_DATA = [
   {
-    name: "Chioma Adeyemi",
+    name: "Ugwoha Derrick",
     id: "STU-20503",
-    course: "Data Science & Web Dev",
+    course: "Web Development",
     image: "media/images/student3.jpeg",
-    desc: "Chioma combines statistical rigor with creative problem-solving. Her recent capstone project on predictive healthcare analytics won the faculty innovation award. She mentors first-year students in Python and data visualization techniques.",
+    desc: "Derrick combines statistical rigor with creative problem-solving. Her recent capstone project on predictive healthcare analytics won the faculty innovation award. She mentors first-year students in Python and data visualization techniques.",
   },
   {
     name: "Ogunbiyi Iruwo",
     id: "STU-20492",
-    course: "Graphic Design & Web Dev",
+    course: "Web DevelopmentK",
     image: "media/images/student2.jpeg",
     desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
   },
   {
-    name: "Amara Nwosu",
+    name: "Ugwanyi Chidera Angel",
     id: "STU-20481",
     course: "Web Dev & MicroSoft",
     image: "media/images/student1.png",
@@ -600,7 +600,7 @@ const INSTRUCTORS_DATA = [
     image: "media/images/webdev-instructor1.png",
     experience: "5 yrs",
     students: "200+",
-    rating: "4",
+    rating: "5.0",
     tags: ["React", "Node.js", "Cloud"],
   },
   {
@@ -615,12 +615,12 @@ const INSTRUCTORS_DATA = [
     tags: ["5G", "Python", "ML"],
   },
   {
-    name: "Precious Excel",
+    name: "Gbenegbara Precious",
     role: "Lead Designer",
     course: "UI/UX Design",
     image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400",
-    experience: "8 yrs",
+      "media/images/Gbenegbara-Precious.jpg",
+    experience: "5 yrs",
     students: "180+",
     rating: "4.9",
     tags: ["Figma", "Design Systems", "UX"],
@@ -630,14 +630,14 @@ const INSTRUCTORS_DATA = [
     role: "Research Fellow",
     course: "Robotics",
     image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400",
+      "media/images/Miss-Daniella.jpeg",
     experience: "10 yrs",
     students: "120+",
     rating: "4.7",
     tags: ["ROS", "Arduino", "AI"],
   },
   {
-    name: "Mr. Yusuf",
+    name: "Ugo Victor",
     role: "Assistant Professor",
     course: "Embedded AI",
     image:
@@ -648,7 +648,7 @@ const INSTRUCTORS_DATA = [
     tags: ["TinyML", "TensorFlow", "IoT"],
   },
   {
-    name: "Dr. Nkechi Obi",
+    name: "Boma-George Emmanuella",
     role: "Department Head",
     course: "Computer Networking",
     image:
@@ -717,7 +717,7 @@ const student_scores = [
     ca: "10",
     practical: "16",
     exam: "-",
-    grade: "-",
+    grade: "",
   },
   {
     name: "Barisitan Martins J. Nwiko",

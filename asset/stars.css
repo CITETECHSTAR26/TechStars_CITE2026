@@ -41,6 +41,7 @@ header {
     padding: 13px 50px;
     background: var(--text-primary);
     display: flex;
+    align-items: center;
     justify-content: space-between;
     box-shadow: 0 8px 6px var(--shadow);
     z-index: 100;
@@ -72,7 +73,8 @@ header .navigation nav a.active {
     color: var(--surface);
 }
 
-i.header-icon {
+i.header-icon,
+i.menu-bar {
     width: 35px;
     height: 35px;
     display: flex;
@@ -96,7 +98,8 @@ i.header-icon.notification::after {
     background: var(--danger);
 }
 
-i.header-icon:hover {
+i.header-icon:hover,
+i.menu-bar:hover {
     background: var(--primary);
 }
 
@@ -874,8 +877,22 @@ footer p {
     header {
         padding: 13px 20px;
     }
+    .navigation{
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 40%;
+        height: 100vh;
+        flex-direction: column;
+        justify-content: center;
+        background: var(--text-primary);
+    }
+    .navigation nav{
+        flex-direction: column;
+        margin-bottom: 30px;
+    }
     i.menu-bar{
-        display: inline;
+        display: flex;
     }
     .content h1 {
         font-size: 32px;

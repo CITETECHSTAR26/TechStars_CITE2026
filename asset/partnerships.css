@@ -8,12 +8,12 @@
 
 :root {
   
-  --color-primary: #2563eb;      /* blue   */
-  --color-secondary: #f97316;    /* orange */
-  --color-bg: #f5f7fb;           /* light grey page background */
-  --color-surface: #ffffff;      /* white cards */
-  --color-text-primary: #1f2937; /* dark heading text */
-  --color-text-secondary: #6b7280; /* grey paragraph text */
+  --color-primary: #2563eb;      
+  --color-secondary: #f97316;    
+  --color-bg: #f5f7fb;           
+  --color-surface: #ffffff;      
+  --color-text-primary: #1f2937; 
+  --color-text-secondary: #6b7280; 
   --color-border: #e5e7eb;
   --radius: 12px;
 }
@@ -21,7 +21,6 @@
 body {
   font-family: 'Inter', sans-serif;
   color: var(--color-text-primary);
-  background: var(--color-bg);
   line-height: 1.5;
   
 }
@@ -36,7 +35,76 @@ a {
   color: inherit;
 }
 
+/* ============================================================
+   HEADER, HERO, STATS & FOOTER — PRESERVED EXACTLY AS ORIGINAL
+   ============================================================ */
 
+header{
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 13px 50px;
+  background: var(--color-text-primary);
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 0 8px 6px var(--shadow);
+  z-index: 100;
+}
+
+header .logo{
+  width: 150px;
+}
+
+header .navigation,
+header .navigation nav,
+header .navigation .header-icons{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+}
+
+header .navigation nav a{
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  text-transform: capitalize;
+  transition: all linear .3s;
+}
+
+header .navigation nav a:hover,
+header .navigation nav a.active{
+  color: var(--color-surface);
+}
+
+i.header-icon{
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  color: var(--surface);
+  cursor: pointer;
+  transition: all linear .3s;
+  position: relative;
+}
+
+i.header-icon.notification::after{
+  position: absolute;
+  content: '';
+  top: 8px;
+  right: 7px;
+  padding: 3.4px;
+  border-radius: 9px;
+  background: var(--danger);
+}
+
+i.header-icon:hover{
+  background: var(--primary);
+}
 
 
 /* -----------------------------------------------------------------
@@ -170,7 +238,7 @@ a {
   position: relative;
   overflow: hidden;
   background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #3b82f6 100%);
-  padding: 80px 0 140px 0;
+  padding: 180px 0 140px 0;
   /* the diagonal cut along the bottom edge, like in the recording */
   clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
 }
@@ -307,6 +375,19 @@ a {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 18px;
+}
+
+.person-card__top_image{
+  overflow: hidden;
+  border-radius: 20px;
+  width: 80px;
+  height: 80px;
+}
+
+.person-card__top_image img{
+  object-fit: cover;
+  width: 80px;
+  height: 80px;
 }
 
 .person-card__avatar {
@@ -468,9 +549,6 @@ a {
   width: max-content;
   animation: scroll-left 35s linear infinite;
 }
-.reverse {
-  animation: scroll-right 35s linear infinite;
-}
 
 @keyframes scroll-left {
   from { transform: translateX(0); }
@@ -521,7 +599,7 @@ a {
 .logo-pill__icon--10 { background: #f97316; }
 .logo-pill__icon--11 { background: #f59e0b; }
 .logo-pill__icon--12 { background: #374151; }
-.logo-pill__icon--13 { background: #db2777; }
+.logo-pill__icon--13 { background: #f384b6; }
 .logo-pill__icon--14 { background: #0f172a; }
 .logo-pill__icon--15 { background: #22c55e; }
 .logo-pill__icon--16 { background: #dc2626; }
@@ -534,83 +612,7 @@ a {
 }
 
 
-/* -----------------------------------------------------------------
-   8. CALL TO ACTION (CTA)
-   ----------------------------------------------------------------- */
 
-.cta { padding: 100px 0; }
-
-.cta__card {
-  max-width: 720px;
-  margin: 0 auto;
-  text-align: center;
-  background: linear-gradient(180deg, #fff7ed 0%, #eff6ff 100%);
-  border-radius: 24px;
-  padding: 56px 40px;
-  position: relative;
-  overflow: hidden;
-}
-
-.cta__icon {
-  width: 56px;
-  height: 56px;
-  background: var(--color-primary);
-  color: #fff;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  margin: 0 auto 20px auto;
-}
-
-.cta__title {
-  font-size: 34px;
-  margin: 20px 0 16px 0;
-}
-
-.cta__title--accent { color: var(--color-primary); }
-
-.cta__subtitle {
-  color: var(--color-text-secondary);
-  max-width: 520px;
-  margin: 0 auto 32px auto;
-  font-size: 15px;
-}
-
-.cta__form {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.cta__input {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #fff;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 0 16px;
-  color: var(--color-text-secondary);
-  min-width: 280px;
-}
-
-.cta__input input {
-  border: none;
-  outline: none;
-  padding: 14px 0;
-  font-family: inherit;
-  font-size: 15px;
-  flex: 1;
-}
-
-.cta__note {
-  margin-top: 18px;
-  font-size: 13px;
-  color: var(--color-text-secondary);
-}
 
 
 /* -----------------------------------------------------------------
@@ -652,4 +654,527 @@ a {
 }
 .stats__card:hover .stats__icon {
   transform: scale(1.1) rotate(-4deg);
+}
+
+
+
+
+
+
+
+
+/* -----------------------------------------------------------------
+   PARTNER TESTIMONIALS SECTION
+   ----------------------------------------------------------------- */
+
+.testimonials {
+  padding: 70px 0 120px 0;
+  background:rgba(208, 220, 255, 0.2);
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+
+.testimonial-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 30px 28px;
+  box-shadow: 0 4px 10px rgba(32, 31, 31, 0.13);
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-card__quote-mark {
+  font-size: 51px; 
+  line-height: 1;
+  font-family: Georgia, serif;
+  margin-bottom: 6px;
+}
+
+.testimonial-card__quote-mark--blue   { color: #589cf4; }
+.testimonial-card__quote-mark--orange { color: #ffcb86; }
+.testimonial-card__quote-mark--green  { color: #adfbc8; }
+
+.testimonial-card__stars {
+  color: var(--color-secondary);
+  font-size: 14px; /* bumped up from 12px */
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+/* Longer quote text, bigger font, more line-height —
+   this is what makes each card feel "tall" like your reference picture */
+.testimonial-card__text {
+  font-size: 15px; /* bumped up from 13px */
+  color: var(--color-text-primary);
+  line-height: 1.75; /* more breathing room between lines */
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.testimonial-card__divider {
+  border-top: 1px solid var(--color-border);
+  margin-bottom: 18px;
+}
+
+.testimonial-card__person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonial-card__person_image{
+  overflow: hidden;
+  border-radius: 999px;
+  width: 60px;
+  height: 60px;
+}
+
+.testimonial-card__person_image img{
+  object-fit:cover;
+  width: 60px;
+  height: 60px;
+}
+
+
+.testimonial-card__avatar {
+  width: 46px; /* bumped up from 38px */
+  height: 46px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.testimonial-card__avatar--blue   { background: #dbeafe; }
+.testimonial-card__avatar--orange { background: #ffedd5; }
+.testimonial-card__avatar--green  { background: #dcfce7; }
+
+.testimonial-card__name {
+  font-size: 14px; /* bumped up from 13px */
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.testimonial-card__org {
+  font-size: 12px; /* bumped up from 11px */
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+
+/* -----------------------------------------------------------------
+   RESPONSIVE: stack testimonials on smaller screens
+   ----------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .testimonials__grid {
+    grid-template-columns: 1fr; /* 1 per row on tablets/phones —
+                                    3 columns don't fit comfortably at this width */
+  }
+}
+
+
+/* -----------------------------------------------------------------
+   8. CALL TO ACTION (CTA)
+   ----------------------------------------------------------------- */
+
+.cta { padding: 100px 0; }
+
+.cta__card {
+   box-shadow: 2px 8px 10px rgba(56, 96, 188, 0.295);
+  border: 0.5px solid #c0d8ff;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  background: linear-gradient(180deg, #fff7ed 0%, #eff6ff 100%);
+  border-radius: 24px;
+  padding: 56px 40px;
+  position: relative;   /* orbs position themselves relative to THIS box */
+  overflow: hidden;     /* clips orb glow so it can't bleed past the card edges */
+}
+
+/* Lifts the ENTIRE content wrapper above the orbs, so every child inside
+   it (icon, badge, title, form, etc.) sits above the orbs automatically */
+.cta__content {
+  position: relative;
+  z-index: 1;
+}
+
+.cta__icon {
+  width: 56px;
+  height: 56px;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin: 0 auto 20px auto;
+}
+
+.cta__title {
+  font-size: 34px;
+  margin: 20px 0 16px 0;
+}
+
+.cta__title--accent { color: var(--color-primary); }
+
+.cta__subtitle {
+  color: var(--color-text-secondary);
+  max-width: 520px;
+  margin: 0 auto 32px auto;
+  font-size: 15px;
+}
+
+/* The whole form, stacked vertically */
+.cta__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Each row holds 2 fields side by side */
+.cta__form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.cta__input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0 16px;
+  color: var(--color-text-secondary);
+ }
+
+
+ /* -----------------------------------------------------------------
+   FOCUS STATE FOR FORM FIELDS
+   :focus-within triggers on the WRAPPER (.cta__input) whenever
+   the input or select INSIDE it is focused -- so the icon, border,
+   and background all update together, not just the input itself.
+   ----------------------------------------------------------------- */
+
+.cta__input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cta__input:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); /* soft blue glow ring */
+  background: #fff;
+}
+
+/* Make the icon inside the field pick up the accent color too */
+.cta__input:focus-within i {
+  color: var(--color-primary);
+}
+
+
+.cta__input input,
+.cta__input select {
+  border: none;
+  outline: none;
+  padding: 14px 0;
+  font-family: inherit;
+  font-size: 15px;
+  flex: 1;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+/* Submit button — smaller width, centered */
+.cta__submit {
+  align-self: center;
+  margin-top: 8px;
+  width: 300px;
+}
+
+/* Thank-you message — hidden until JS shows it */
+.cta__thankyou {
+  display: none;
+  padding: 20px 0;
+}
+
+.cta__thankyou-icon {
+  font-size: 40px;
+  color: #16a34a;
+  margin-bottom: 16px;
+}
+
+.cta__thankyou-title {
+  font-size: 24px;
+  color: var(--color-text-primary);
+  margin-bottom: 10px;
+}
+
+.cta__thankyou-text {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+/* Base style shared by all orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.6;
+  z-index: 0;             /* stays behind .cta__content */
+  animation: floatAround 12s ease-in-out infinite;
+}
+
+.orb1 {
+  width: 300px;
+  height: 300px;
+  background: #d0d9fd;
+  top: 4%;
+  left: 4%;
+  animation-duration: 10s;
+}
+
+.orb2 {
+  width: 300px;
+  height: 300px;
+  background: #c6f5e3;
+  top: 25%;
+  left: 60%;
+  animation-duration: 14s;
+  animation-delay: 2s;
+}
+
+.orb3 {
+  width: 300px;
+  height: 300px;
+  background: #f1dbc6;
+  top: 70%;
+  left: 20%;
+  animation-duration: 9s;
+  animation-delay: 4s;
+}
+
+@keyframes floatAround {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(30px, -40px); }
+  66%  { transform: translate(-20px, 30px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* -----------------------------------------------------------------
+   RESPONSIVE (MOBILE)
+   ----------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .cta__form-row {
+    flex-direction: column;
+  }
+}
+
+
+
+
+/* -----------------------------------------------------------------
+   SCROLL REVEAL ANIMATION (cards float up as they enter the screen)
+   ----------------------------------------------------------------- */
+
+/* Starting state: invisible and shifted down slightly */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* JavaScript adds this class once the card scrolls into view */
+.reveal.reveal--active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -----------------------------------------------------------------
+   FORM VALIDATION STYLES
+   ----------------------------------------------------------------- */
+
+/* Wraps one input + its error message so they stack neatly */
+.cta__field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* Error text, hidden by default (JS toggles it visible) */
+.cta__error {
+  display: none;
+  color: #dc2626;          /* red */
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 6px;
+  padding-left: 4px;
+}
+
+/* When JS adds this class, the error text shows up */
+.cta__error.cta__error--visible {
+  display: block;
+}
+
+/* Red border on the input row when its field is invalid */
+.cta__input.cta__input--invalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+/* Green border briefly confirms a field that just became valid */
+.cta__input.cta__input--valid {
+  border-color: #16a34a;
+}
+
+/*=========================
+      FOOTER
+==========================*/
+
+footer {
+    width: 100%;
+    background-color: #16243b;
+    color: var(--color-text-secondary);
+    padding: 50px 0;
+}
+
+footer .footer-top-row,
+.footer-bottom {
+    width: 88%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+footer img {
+    width: 160px;
+}
+
+footer p {
+    width: 300px;
+    font-size: 16px;
+    line-height: 24px;
+    margin: 16px 0;
+    text-align: left;
+}
+
+.footer-social {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-social a {
+    text-decoration: none;
+    width: 30px;
+    height: 30px;
+    background: var(--primary);
+    color: var(--color-surface);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foot-title {
+    font-size: 24px;
+    color: var(--color-primary);
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.foot-title::after {
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    content: '';
+    height: 3px;
+    width: 80px;
+    border: 9px;
+    background: var(--color-secondary);
+}
+
+.foot-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+}
+
+.foot-link a {
+    text-decoration: none;
+    margin-top: 7px;
+    font-size: 16px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    transition: all linear .3s;
+}
+
+.foot-link a:hover {
+    color: var(--color-surface);
+    transform: translateX(7px);
+}
+
+.footer-top-row input {
+    width: 100%;
+    padding: 9px 15px;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    background: #22314a;
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.footer-top-row input::placeholder {
+    color: #bfc7d5;
+}
+
+.footer-top-row button {
+    text-transform: capitalize;
+    width: 100%;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    color: #fff;
+    background: linear-gradient(90deg, #2563ff, #0d47d9);
+    transition: .35s;
+}
+
+.footer-top-row button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(37, 99, 255, .4);
+}
+
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-bottom p {
+    width: fit-content;
+    color: #c8d2e3;
+    font-size: 16px;
+    margin: 0;
+}
+
+.footer-bottom span {
+    color: #2563ff;
+    font-weight: 700;
 }
