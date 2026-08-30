@@ -491,6 +491,97 @@ function initAnnouncements() {
 /* ========================================
    STUDENT PROFILES — DYNAMIC RENDERING
    ======================================== */
+   //GALLERY//
+const students = [
+  {
+    img: "media/images/Group-photo-techstars.png",
+    name: "Precious",
+    info: "Frontend Developer"
+  },
+  {
+    img: "media/images/TechStars-best.png",
+    name: "David",
+    info: "Web Developer"
+  },
+  {
+    img: "media/images/student3.jpeg",
+    name: "Sarah",
+    info: "UI Designer"
+  }
+];
+
+const studentsSection = document.querySelector("#students");
+
+if (studentsSection) {
+
+  studentsSection.insertAdjacentHTML("beforeend", `
+    <div class="students-gallery">
+      <div class="students-gallery-track"></div>
+
+      <button class="students-gallery-arrow students-gallery-prev" type="button">
+        ‹
+      </button>
+
+      <button class="students-gallery-arrow students-gallery-next" type="button">
+        ›
+      </button>
+    </div>
+  `);
+
+  const track = studentsSection.querySelector(".students-gallery-track");
+
+  students.forEach(student => {
+    track.insertAdjacentHTML("beforeend", `
+      <div class="students-gallery-slide">
+        <img 
+          src="${student.img}" 
+          alt="${student.name}"
+        >
+
+        <div class="students-gallery-text">
+          <h2>${student.name}</h2>
+          <p>${student.info}</p>
+        </div>
+      </div>
+    `);
+  });
+
+  let currentSlide = 0;
+  const box = document.querySelector("#students");
+
+box.insertAdjacentHTML("beforeend", `
+  <div class="gal">
+    ...
+  </div>
+`);
+
+  function showStudentSlide() {
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+  }
+
+  studentsSection
+    .querySelector(".students-gallery-next")
+    .addEventListener("click", () => {
+      currentSlide = (currentSlide + 1) % students.length;
+      showStudentSlide();
+    });
+
+  studentsSection
+    .querySelector(".students-gallery-prev")
+    .addEventListener("click", () => {
+      currentSlide =
+        (currentSlide - 1 + students.length) % students.length;
+
+      showStudentSlide();
+    });
+
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % students.length;
+    showStudentSlide();
+  }, 5000);
+}
+
+
 
 const STUDENTS_DATA = [
   {
@@ -501,54 +592,40 @@ const STUDENTS_DATA = [
     desc: "Derrick combines statistical rigor with creative problem-solving. Her recent capstone project on predictive healthcare analytics won the faculty innovation award. She mentors first-year students in Python and data visualization techniques.",
   },
   {
-    name: "Ogunbiyi Iruwo",
+    name: "Ogunbiyi Irawo Jezreel",
     id: "STU-20492",
-    course: "Web DevelopmentK",
+    course: "Web Development",
     image: "media/images/student2.jpeg",
     desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
   },
   {
     name: "Ugwanyi Chidera Angel",
     id: "STU-20481",
-    course: "Web Dev & MicroSoft",
+    course: "Web Dev & Robotics",
     image: "media/images/student1.png",
     desc: "A dedicated full-stack developer in training with a passion for artificial intelligence and human-computer interaction. Amara leads the university coding club and has contributed to three open-source projects this semester.",
   },
   {
-    name: "Amara Nwo3u",
+    name: "Davinia Okoebor Efua",
     id: "STU-20481",
     course: "Web Dev & MicroSoft",
-    image: "media/images/student4.png",
+    image: "media/images/Davinia-Profile.jpeg",
     desc: "A dedicated full-stack developer in training with a passion for artificial intelligence and human-computer interaction. Amara leads the university coding club and has contributed to three open-source projects this semester.",
   },
   {
-    name: "Ogunbiyi Iruwo",
+    name: "Okengwu Ainsley",
     id: "STU-20492",
     course: "Graphic Design & Web Dev",
-    image: "media/images/student5.png",
+    image: "media/images/Okengwu-Ainsley.png",
     desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
   },
   {
-    name: "Ogunbiyi Iruwo",
+    name: "Otitime David",
     id: "STU-20492",
-    course: "Graphic Design & Web Dev",
+    course: "Web Development",
     image: "media/images/student6.png",
     desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
   },
-  {
-    name: "Ogunbiyi Iruwo",
-    id: "STU-20492",
-    course: "Graphic Design & Web Dev",
-    image: "media/images/student7.png",
-    desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
-  },
-  {
-    name: "Ogunbiyi Iruwo",
-    id: "STU-20492",
-    course: "Graphic Design & Web Dev",
-    image: "media/images/student8.png",
-    desc: "Specializing in wireless networks and signal processing. David has a keen interest in 5G infrastructure and IoT systems. He recently presented a paper on low-latency communication protocols at the regional engineering symposium.",
-  }
 ];
 
 function renderStudentProfiles() {
@@ -594,7 +671,7 @@ function renderStudentProfiles() {
 
 const INSTRUCTORS_DATA = [
   {
-    name: "Akporuru .C",
+    name: "Akporuru Confidence",
     role: "Senior Instructure",
     course: "Web Development",
     image: "media/images/webdev-instructor1.png",
@@ -608,7 +685,7 @@ const INSTRUCTORS_DATA = [
     role: "Instructor",
     course: "Data Analytics & Communication",
     image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
+      "media/images/Eze-Duberechi.png",
     experience: "15 yrs",
     students: "350+",
     rating: "4.8",
@@ -619,7 +696,7 @@ const INSTRUCTORS_DATA = [
     role: "Lead Designer",
     course: "UI/UX Design",
     image:
-      "media/images/Gbenegbara-Precious.jpg",
+      "media/images/Gbenegbara-Precious.png",
     experience: "5 yrs",
     students: "180+",
     rating: "4.9",
@@ -630,7 +707,7 @@ const INSTRUCTORS_DATA = [
     role: "Research Fellow",
     course: "Robotics",
     image:
-      "media/images/Miss-Daniella.jpeg",
+      "media/images/Daniella-Fischer.png",
     experience: "10 yrs",
     students: "120+",
     rating: "4.7",
@@ -641,7 +718,7 @@ const INSTRUCTORS_DATA = [
     role: "Assistant Professor",
     course: "Embedded AI",
     image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400",
+      "media/images/Ugo Victor.png",
     experience: "7 yrs",
     students: "95+",
     rating: "4.8",
@@ -652,7 +729,7 @@ const INSTRUCTORS_DATA = [
     role: "Department Head",
     course: "Computer Networking",
     image:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400",
+      "media/images/Boma-George.png",
     experience: "18 yrs",
     students: "500+",
     rating: "5.0",

@@ -67,7 +67,7 @@ header .navigation .header-icons{
 
 header .navigation nav a{
   text-decoration: none;
-  color: var(--color-text-secondary);
+  color: #ffffff;
   font-weight: 500;
   text-transform: capitalize;
   transition: all linear .3s;
@@ -547,7 +547,7 @@ i.header-icon:hover{
   display: flex;
   gap: 20px;
   width: max-content;
-  animation: scroll-left 35s linear infinite;
+  animation: scroll-left 38s linear infinite;
 }
 
 @keyframes scroll-left {
